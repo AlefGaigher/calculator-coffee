@@ -124,7 +124,7 @@ footer{text-align:center;color:#8a7564;font-size:12px;padding:0 18px max(22px,en
 </div>
 <div class="presets" id="presets"></div>
 <hr class="divider">
-<div class="intensity-head"><span>Intensidade</span><span id="ratioPreview">1:16</span></div>
+<div class="intensity-head"><span>Intensidade</span><span id="ratioPreview">1:14,3</span></div>
 <div class="segments intensity" aria-label="Intensidade do café">
 <button type="button" data-strength="light" aria-pressed="false">Suave</button>
 <button type="button" data-strength="balanced" aria-pressed="true">Equilibrado</button>
@@ -139,9 +139,9 @@ footer{text-align:center;color:#8a7564;font-size:12px;padding:0 18px max(22px,en
 <div class="metric"><div class="label">Café em grãos</div><strong id="coffeeOut">18,8<span>g</span></strong></div>
 <div class="metric"><div class="label">Água</div><strong id="waterOut">300<span>ml</span></strong></div>
 </div>
-<div class="grind-result"><div><span class="label">Moagem sugerida</span><b id="grindOut">Média</b></div><div class="clicks"><strong id="clicksOut">16</strong><span>cliques</span></div></div>
+<div class="grind-result"><div><span class="label">Moagem sugerida</span><b id="grindOut">Média</b></div><div class="clicks"><strong id="clicksOut">18</strong><span>cliques</span></div></div>
 <div class="scale" id="scale" aria-hidden="true"></div><div class="scale-labels"><span>Fina</span><span>Grossa</span></div>
-<p class="result-note" id="rangeOut">Faixa inicial: 14–18 cliques, a partir do zero suave do moedor. Referência estimada do C3; ajuste pelo sabor.</p>
+<p class="result-note" id="rangeOut">Faixa inicial: 16–20 cliques, a partir do zero suave do moedor. Referência estimada do C3; ajuste pelo sabor.</p>
 </section>
 <section aria-labelledby="prepTitle">
 <div class="headline"><h2 id="prepTitle">Como preparar</h2></div>
@@ -162,7 +162,7 @@ footer{text-align:center;color:#8a7564;font-size:12px;padding:0 18px max(22px,en
 'use strict';
 const METHODS={
 moka:{name:'Cafeteira italiana',grind:'Média-fina',clicks:12,range:'10–13',ratios:{light:11,balanced:10,strong:9},time:'3–5 min',temp:'Fogo baixo',steps:(c,w)=>['Coloque água no reservatório até abaixo da válvula de segurança.','Preencha o cesto com o café moído, nivele e não compacte.','Aqueça em fogo baixo e retire do fogo quando o fluxo começar a borbulhar.']},
-v60:{name:'V60',grind:'Média',clicks:16,range:'14–18',ratios:{light:18,balanced:16,strong:14},time:'2:30–3:30 min',temp:'92–96 °C',steps:(c,w)=>['Enxágue o filtro de papel e descarte essa água. Adicione '+fmt(c,1)+' g de café.','Faça a pré-infusão com '+fmt(Math.min(c*3,w),1)+' ml de água por cerca de 40 segundos.','Despeje a água restante aos poucos, em movimentos circulares, até completar '+fmt(w,1)+' ml.']},
+v60:{name:'V60',grind:'Média',clicks:18,range:'16–20',ratios:{light:16,balanced:200/14,strong:12.5},time:'2:30–3:30 min',temp:'92–96 °C',steps:(c,w)=>['Enxágue o filtro de papel e descarte essa água. Adicione '+fmt(c,1)+' g de café.','Faça a pré-infusão com '+fmt(Math.min(c*3,w),1)+' ml de água por cerca de 40 segundos.','Despeje a água restante aos poucos, em movimentos circulares, até completar '+fmt(w,1)+' ml.']},
 press:{name:'Prensa francesa',grind:'Grossa',clicks:22,range:'20–24',ratios:{light:17,balanced:15,strong:13},time:'4 min',temp:'92–96 °C',steps:(c,w)=>['Adicione '+fmt(c,1)+' g de café moído à prensa.','Acrescente '+fmt(w,1)+' ml de água quente, mexa suavemente e aguarde 4 minutos.','Abaixe o êmbolo lentamente e sirva todo o café.']},
 electric:{name:'Cafeteira elétrica',grind:'Média',clicks:18,range:'16–19',ratios:{light:18,balanced:17,strong:15},time:'4–6 min',temp:'Da cafeteira',steps:(c,w)=>['Enxágue o filtro de papel, se aplicável, e descarte essa água.','Coloque '+fmt(c,1)+' g de café no filtro e '+fmt(w,1)+' ml de água no reservatório.','Ligue a cafeteira e sirva após a extração. Evite manter o café na placa aquecida.']}
 };
@@ -180,7 +180,7 @@ document.querySelectorAll('[data-method]').forEach(b=>b.setAttribute('aria-press
 document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===state.mode));
 document.querySelectorAll('[data-strength]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.strength===state.strength));
 $('unit').textContent=state.mode==='water'?'ml':'g';$('amount').setAttribute('aria-label',state.mode==='water'?'Quantidade de água em mililitros':'Quantidade de café em gramas');
-$('ratioPreview').textContent='1:'+ratio;$('coffeeOut').innerHTML=fmt(coffee,1)+'<span>g</span>';$('waterOut').innerHTML=fmt(water,1)+'<span>ml</span>';
+$('ratioPreview').textContent='1:'+fmt(ratio,1);$('coffeeOut').innerHTML=fmt(coffee,1)+'<span>g</span>';$('waterOut').innerHTML=fmt(water,1)+'<span>ml</span>';
 $('coffeeOut').style.fontSize=coffee>=1000?'24px':'';$('waterOut').style.fontSize=water>=1000?'24px':'';
 $('grindOut').textContent=m.grind;$('clicksOut').textContent=m.clicks;
 $('rangeOut').textContent='Faixa inicial: '+m.range+' cliques, a partir do zero suave do moedor. Referência estimada do C3; ajuste pelo sabor.';
@@ -199,7 +199,7 @@ $('amount').addEventListener('input',e=>{const v=e.target.valueAsNumber;if(Numbe
 $('amount').addEventListener('blur',()=>setAmount(Number.isFinite($('amount').valueAsNumber)?$('amount').valueAsNumber:state.amount));
 $('minus').onclick=()=>setAmount(state.amount-(state.mode==='water'?50:1));
 $('plus').onclick=()=>setAmount(state.amount+(state.mode==='water'?50:1));
-$('copy').onclick=async()=>{const {m,ratio,coffee,water}=current();const t='Ritual · '+m.name+'\nCafé: '+fmt(coffee,1)+' g\nÁgua: '+fmt(water,1)+' ml\nProporção: 1:'+ratio+'\nMoagem: '+m.grind+' / '+m.clicks+' cliques estimados\nTempo: '+m.time+'\nTemperatura: '+m.temp+'\n'+m.steps(coffee,water).join('\n')+(state.method==='moka'?'\nRespeite a capacidade da cafeteira; a proporção é indicativa.':'');
+$('copy').onclick=async()=>{const {m,ratio,coffee,water}=current();const t='Ritual · '+m.name+'\nCafé: '+fmt(coffee,1)+' g\nÁgua: '+fmt(water,1)+' ml\nProporção: 1:'+fmt(ratio,1)+'\nMoagem: '+m.grind+' / '+m.clicks+' cliques estimados\nTempo: '+m.time+'\nTemperatura: '+m.temp+'\n'+m.steps(coffee,water).join('\n')+(state.method==='moka'?'\nRespeite a capacidade da cafeteira; a proporção é indicativa.':'');
 try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t)}else{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok)throw Error('copy')}$('copyStatus').textContent='Receita copiada!'}catch{$('copyStatus').textContent='Não foi possível copiar automaticamente.'}};
 const TARGET={moka:300,v60:210,press:240,electric:360};
 let elapsed=0,startedAt=0,tick=null,alerted=false;
