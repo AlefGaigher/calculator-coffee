@@ -93,6 +93,7 @@ details ul{padding-left:18px;margin-bottom:0}
 footer{text-align:center;color:#8a7564;font-size:12px;padding:0 18px max(22px,env(safe-area-inset-bottom))}
 @media(max-width:350px){main{padding:18px 12px}.header,.hero{padding-left:16px;padding-right:16px}.metric strong{font-size:29px}.method{gap:6px;padding:9px 7px}.method .name{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.timer{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0}.timer strong{font:34px var(--serif);min-width:90px;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -146,6 +147,8 @@ footer{text-align:center;color:#8a7564;font-size:12px;padding:0 18px max(22px,en
 <div class="headline"><h2 id="prepTitle">Como preparar</h2></div>
 <div class="recipe">
 <div class="recipe-top"><div class="stat"><small>Tempo</small><strong id="timeOut">2:30–3:30 min</strong></div><div class="stat"><small>Temperatura</small><strong id="tempOut">92–96 °C</strong></div></div>
+<div class="timer"><strong id="clock" role="timer">0:00</strong><button type="button" class="preset" id="start">Iniciar</button><button type="button" class="preset" id="reset">Zerar</button></div>
+<div id="timerStatus" role="status" style="font-size:13px;text-align:center"></div>
 <ol class="steps" id="steps"></ol>
 <button class="action" type="button" id="copy">Copiar receita</button>
 <div id="copyStatus" role="status" style="font-size:13px;color:#54715a;text-align:center"></div>
@@ -184,8 +187,9 @@ $('rangeOut').textContent='Faixa inicial: '+m.range+' cliques, a partir do zero 
 $('scale').replaceChildren(...Array.from({length:24},(_,i)=>{const el=document.createElement('i');if(i<m.clicks)el.className='on';return el}));
 $('timeOut').textContent=m.time;$('tempOut').textContent=m.temp;$('mokaNotice').hidden=state.method!=='moka';
 $('steps').replaceChildren(...m.steps(coffee,water).map(text=>{const li=document.createElement('li');li.textContent=text;return li}));
-const values=state.mode==='water'?[150,200,300,500]:[10,15,20,30];
-$('presets').replaceChildren(...values.map(n=>{let b=document.createElement('button');b.type='button';b.className='preset'+(state.amount===n?' active':'');b.textContent=n+' '+$('unit').textContent;b.onclick=()=>setAmount(n);return b}));
+const cups=state.method==='moka'&&state.mode==='water';
+const values=cups?[150,300,450]:state.mode==='water'?[150,200,300,500]:[10,15,20,30];
+$('presets').replaceChildren(...values.map(n=>{let b=document.createElement('button');b.type='button';b.className='preset'+(state.amount===n?' active':'');b.textContent=cups?n/50+' xícaras':n+' '+$('unit').textContent;b.onclick=()=>setAmount(n);return b}));
 $('copyStatus').textContent='';save();
 }
 document.querySelectorAll('[data-method]').forEach(b=>b.onclick=()=>{state.method=b.dataset.method;render()});
@@ -197,6 +201,15 @@ $('minus').onclick=()=>setAmount(state.amount-(state.mode==='water'?50:1));
 $('plus').onclick=()=>setAmount(state.amount+(state.mode==='water'?50:1));
 $('copy').onclick=async()=>{const {m,ratio,coffee,water}=current();const t='Ritual · '+m.name+'\nCafé: '+fmt(coffee,1)+' g\nÁgua: '+fmt(water,1)+' ml\nProporção: 1:'+ratio+'\nMoagem: '+m.grind+' / '+m.clicks+' cliques estimados\nTempo: '+m.time+'\nTemperatura: '+m.temp+'\n'+m.steps(coffee,water).join('\n')+(state.method==='moka'?'\nRespeite a capacidade da cafeteira; a proporção é indicativa.':'');
 try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t)}else{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok)throw Error('copy')}$('copyStatus').textContent='Receita copiada!'}catch{$('copyStatus').textContent='Não foi possível copiar automaticamente.'}};
+const TARGET={moka:300,v60:210,press:240,electric:360};
+let elapsed=0,startedAt=0,tick=null,alerted=false;
+const seconds=()=>Math.floor((elapsed+(tick?Date.now()-startedAt:0))/1000);
+function showClock(){const t=seconds();$('clock').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');if(!alerted&&t>=TARGET[state.method]){alerted=true;$('timerStatus').textContent='Tempo de referência atingido.';navigator.vibrate?.([200,100,200])}}
+function pause(){if(!tick)return;elapsed+=Date.now()-startedAt;clearInterval(tick);tick=null;$('start').textContent='Continuar'}
+function resetTimer(){pause();elapsed=0;alerted=false;$('start').textContent='Iniciar';$('timerStatus').textContent='';$('clock').textContent='0:00'}
+$('start').onclick=()=>{if(tick){pause();return}startedAt=Date.now();tick=setInterval(showClock,250);$('start').textContent='Pausar'};
+$('reset').onclick=resetTimer;
+document.querySelectorAll('[data-method]').forEach(b=>b.addEventListener('click',resetTimer));
 readSaved();$('amount').value=state.amount;render();
 </script>
 </body>
