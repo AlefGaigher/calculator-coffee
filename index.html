@@ -32,16 +32,9 @@ h2{font-size:17px;font-weight:700;letter-spacing:-.35px;margin:0}
 .method .name{font-size:14px;font-weight:750;line-height:1.2;display:block}
 .method .grind{font-size:12px;color:var(--muted);display:block;margin-top:5px}
 .method[aria-pressed=true] .grind{color:#e4c7a8}
-.method-icon{height:36px;width:27px;flex:0 0 27px;display:grid;place-items:center;color:#9f673e}
+.method-icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.method-icon{height:40px;width:32px;flex:0 0 32px;display:grid;place-items:center;color:#9f673e}
 .method[aria-pressed=true] .method-icon{color:#ebc091}
-.shape{display:block;position:relative;color:inherit}
-.shape.v60{width:25px;height:24px;background:currentColor;clip-path:polygon(0 0,100% 0,61% 87%,81% 87%,81% 100%,19% 100%,19% 87%,39% 87%)}
-.shape.moka{height:35px;width:24px;background:currentColor;clip-path:polygon(42% 0,58% 0,58% 9%,80% 9%,95% 42%,65% 48%,94% 90%,82% 100%,14% 100%,4% 90%,35% 48%,4% 42%,20% 9%,42% 9%)}
-.shape.press{width:21px;height:28px;border:2px solid currentColor;border-radius:2px 2px 6px 6px;margin-top:6px}
-.shape.press:before{content:"";position:absolute;top:-9px;left:8px;width:2px;height:21px;background:currentColor}
-.shape.press:after{content:"";position:absolute;top:12px;left:0;right:0;border-top:2px solid currentColor}
-.shape.electric{width:27px;height:34px;border:2px solid currentColor;border-radius:4px;background:linear-gradient(currentColor,currentColor) top/100% 9px no-repeat}
-.shape.electric:after{content:"";position:absolute;left:3px;bottom:3px;width:17px;height:15px;border:2px solid currentColor;border-radius:3px 3px 6px 6px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px}
 .segments{display:flex;gap:3px;background:#eee7dc;border-radius:10px;padding:3px}
 .segments button{border:0;border-radius:8px;flex:1;padding:9px 4px;background:transparent;color:#78695d;font-size:13px;font-weight:650;min-height:42px}
@@ -110,10 +103,10 @@ footer{text-align:center;color:#8a7564;font-size:12px;padding:0 18px max(22px,en
 <section aria-labelledby="methodTitle">
 <div class="headline"><h2 id="methodTitle">Método de preparo</h2></div>
 <div class="methods">
-<button type="button" class="method" data-method="moka" aria-pressed="false"><span class="method-icon" aria-hidden="true"><i class="shape moka"></i></span><span><span class="name">Italiana</span><span class="grind">Média-fina</span></span></button>
-<button type="button" class="method" data-method="v60" aria-pressed="true"><span class="method-icon" aria-hidden="true"><i class="shape v60"></i></span><span><span class="name">V60</span><span class="grind">Média</span></span></button>
-<button type="button" class="method" data-method="press" aria-pressed="false"><span class="method-icon" aria-hidden="true"><i class="shape press"></i></span><span><span class="name">Prensa francesa</span><span class="grind">Grossa</span></span></button>
-<button type="button" class="method" data-method="electric" aria-pressed="false"><span class="method-icon" aria-hidden="true"><i class="shape electric"></i></span><span><span class="name">Elétrica</span><span class="grind">Média</span></span></button>
+<button type="button" class="method" data-method="moka" aria-pressed="false"><span class="method-icon" aria-hidden="true"><svg viewBox="0 0 32 40"><path d="M16 3v2M11 8l5-3 5 3zM10 8h12l-2 11h-8zM10 9L6 8l5 6M22 10h4l-1 8h-4M11 19h10v3H11zM12 22h8l3 13H9zM16 9v9M16 23v11"/></svg></span><span><span class="name">Italiana</span><span class="grind">Média-fina</span></span></button>
+<button type="button" class="method" data-method="v60" aria-pressed="true"><span class="method-icon" aria-hidden="true"><svg viewBox="0 0 32 40"><path d="M4 9h24M6 9l7 14h6l7-14M12 12l3 8M20 12l-3 8M24 12h4l-2 5h-4M7 23h18M10 27h12v5a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3zM22 28h3v4h-3"/></svg></span><span><span class="name">V60</span><span class="grind">Média</span></span></button>
+<button type="button" class="method" data-method="press" aria-pressed="false"><span class="method-icon" aria-hidden="true"><svg viewBox="0 0 32 40"><path d="M13 4h6M16 4v18M7 10h18M9 10v24h14V10M9 22h14M9 25h14M23 14h5v15h-5M9 37h14"/></svg></span><span><span class="name">Prensa francesa</span><span class="grind">Grossa</span></span></button>
+<button type="button" class="method" data-method="electric" aria-pressed="false"><span class="method-icon" aria-hidden="true"><svg viewBox="0 0 32 40"><path d="M5 4h22v8H13v22h14v3H5V4M14 12h12l-3 6h-6zM16 21h9M16 21l-1 4v7h11v-7l-1-4M26 23h3v7h-3"/></svg></span><span><span class="name">Elétrica</span><span class="grind">Média</span></span></button>
 </div>
 </section>
 <section aria-labelledby="measureTitle">
@@ -165,10 +158,10 @@ footer{text-align:center;color:#8a7564;font-size:12px;padding:0 18px max(22px,en
 <script>
 'use strict';
 const METHODS={
-moka:{name:'Cafeteira italiana',grind:'Média-fina',clicks:12,range:'10–13',ratios:{light:9,balanced:8,strong:7},time:'3–5 min',temp:'Fogo baixo',steps:(c,w)=>['Coloque água no reservatório até abaixo da válvula de segurança.','Preencha o cesto com o café moído, nivele e não compacte.','Aqueça em fogo baixo e retire do fogo quando o fluxo começar a borbulhar.']},
+moka:{name:'Cafeteira italiana',grind:'Média-fina',clicks:12,range:'10–13',ratios:{light:11,balanced:10,strong:9},time:'3–5 min',temp:'Fogo baixo',steps:(c,w)=>['Coloque água no reservatório até abaixo da válvula de segurança.','Preencha o cesto com o café moído, nivele e não compacte.','Aqueça em fogo baixo e retire do fogo quando o fluxo começar a borbulhar.']},
 v60:{name:'V60',grind:'Média',clicks:16,range:'14–18',ratios:{light:18,balanced:16,strong:14},time:'2:30–3:30 min',temp:'92–96 °C',steps:(c,w)=>['Enxágue o filtro de papel e descarte essa água. Adicione '+fmt(c,1)+' g de café.','Faça a pré-infusão com '+fmt(Math.min(c*3,w),1)+' ml de água por cerca de 40 segundos.','Despeje a água restante aos poucos, em movimentos circulares, até completar '+fmt(w,1)+' ml.']},
 press:{name:'Prensa francesa',grind:'Grossa',clicks:22,range:'20–24',ratios:{light:17,balanced:15,strong:13},time:'4 min',temp:'92–96 °C',steps:(c,w)=>['Adicione '+fmt(c,1)+' g de café moído à prensa.','Acrescente '+fmt(w,1)+' ml de água quente, mexa suavemente e aguarde 4 minutos.','Abaixe o êmbolo lentamente e sirva todo o café.']},
-electric:{name:'Cafeteira elétrica',grind:'Média',clicks:18,range:'16–19',ratios:{light:17,balanced:15,strong:13},time:'4–6 min',temp:'Da cafeteira',steps:(c,w)=>['Enxágue o filtro de papel, se aplicável, e descarte essa água.','Coloque '+fmt(c,1)+' g de café no filtro e '+fmt(w,1)+' ml de água no reservatório.','Ligue a cafeteira e sirva após a extração. Evite manter o café na placa aquecida.']}
+electric:{name:'Cafeteira elétrica',grind:'Média',clicks:18,range:'16–19',ratios:{light:18,balanced:17,strong:15},time:'4–6 min',temp:'Da cafeteira',steps:(c,w)=>['Enxágue o filtro de papel, se aplicável, e descarte essa água.','Coloque '+fmt(c,1)+' g de café no filtro e '+fmt(w,1)+' ml de água no reservatório.','Ligue a cafeteira e sirva após a extração. Evite manter o café na placa aquecida.']}
 };
 const $=id=>document.getElementById(id);
 const fmt=(n,d=1)=>new Intl.NumberFormat('pt-BR',{maximumFractionDigits:d}).format(n);
